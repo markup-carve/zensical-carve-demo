@@ -4,5 +4,5 @@
 # lands.
 carve-lang @ git+https://github.com/markup-carve/carve-py@8444f42cb4c2a73517be9781144f57d8fff5960d
 zensical==0.0.64
-zensical-carve @ git+https://github.com/markup-carve/zensical-carve@359cf5c92726c6b3592a04afcf85aa76d1440d53
-pygments-carve @ git+https://github.com/markup-carve/pygments-carve@75094271c344fc02bd5c87470ca1605c98026157
+zensical-carve @ git+https://github.com/markup-carve/zensical-carve@de4a2e794257b257797b1836ab2c6b331a963683
+pygments-carve @ git+https://github.com/markup-carve/pygments-carve@166e822911925eae122afe7efd5a2e669e4a41a5
