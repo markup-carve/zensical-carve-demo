@@ -1,8 +1,7 @@
-# Pinned so a build is reproducible from the commit (on main the unreleased
-# Carve 0.2 engine and plugin are git commits), and so a version bump
+# Pinned so a build is reproducible from the commit, and so a version bump
 # arrives as a Renovate pull request that runs the demo's checks before it
 # lands.
-carve-lang @ git+https://github.com/markup-carve/carve-py@2da4732480dc12aaed5d49e7d5a26a0d640373fb
+carve-lang==0.2.0
 zensical==0.0.64
-zensical-carve @ git+https://github.com/markup-carve/zensical-carve@cc3e7a11182f1d06fc38ef90caae7a66d32c8cda
-pygments-carve @ git+https://github.com/markup-carve/pygments-carve@fc8c9bbdb221251ba2ef38d9e4c670e86b67a51b
+zensical-carve==0.2.0
+pygments-carve==0.2.0

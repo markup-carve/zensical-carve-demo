@@ -13,7 +13,7 @@ Zensical is the successor to MkDocs and Material for MkDocs, from the same team.
 | Page | Source | Shows |
 | --- | --- | --- |
 | The inline set | [`docs/index.crv`](docs/index.crv) | the inline marks against their Markdown spellings, symbols as twemoji, automatic typography, semantic spans, a spoiler, a color swatch |
-| Blocks | [`docs/blocks.crv`](docs/blocks.crv) | admonitions, a collapsible section, tabs, a table with header cells and a caption, a CSV table, a list table, a `+` continuation marker, a code group, code callouts, math, a line block |
+| Blocks | [`docs/blocks.crv`](docs/blocks.crv) | admonitions, a collapsible section, tabs, a table with header cells and a caption, a CSV table, a list table, a code group, code callouts, math, a line block |
 | Diagrams | [`docs/diagrams.crv`](docs/diagrams.crv) | Graphviz drawn at build time; Mermaid, Chart.js, Vega-Lite and D2 drawing in the browser; WaveDrom and ABC as source |
 | Markdown, for contrast | [`docs/markdown.md`](docs/markdown.md) | the same constructs in Markdown plus the 22 extensions `zensical new` enables |
 | Reference features | [`docs/reference.crv`](docs/reference.crv) | citations with typed locators, a glossary, an index entry, numbered headings, a captioned figure |
@@ -29,15 +29,10 @@ zensical serve                  # or preview at localhost:8000
 
 `requirements.txt` pins the engine, Zensical and the plugin, and the deploy
 workflow installs the same file: what you build is what the site was built from.
-On `main` (Carve 0.2) the engine and the plugin are unreleased, so they are
-pinned to git commits and pip builds the engine from source, which needs
-Rust 1.88 or newer.
 
 `build.sh` enables the Carve 0.2 standard extensions listed by the engine,
 apart from the two transforms the demo deliberately leaves out.
 
-The reference page still writes its citations in the 0.1 `[@key]` form, which
-Carve 0.2 reads as a mention.
 Everything that is not the list is configured in `zensical.toml`, in a
 `[tool.zensical-carve]` table Zensical itself ignores:
 
