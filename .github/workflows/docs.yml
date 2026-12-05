@@ -15,6 +15,11 @@ on:
   # with nobody looking: it was a month last time.
   schedule:
     - cron: "0 5 * * 1"
+# A new push to a pull request cancels its older run; other events get their own group and always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # The default for every job. Writing to Pages and minting an OIDC token are
 # granted to the deploy job alone: a pull request runs project code - build.sh,
 # the plugin, whatever a dependency does at install time - and that code has no
