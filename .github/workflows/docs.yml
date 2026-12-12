@@ -63,30 +63,20 @@ jobs:
       - name: Lint every source page
         run: |
           set -euo pipefail
-          python3 - docs/*.crv <<'EOF'
-          import sys
-          from zensical_carve import lint
-          bad = 0
-          for path in sys.argv[1:]:
-              for d in lint(open(path, encoding="utf-8").read()):
-                  print(f"{path}:{d['line']}:{d['column']}: {d['rule']}: {d['message']}")
-                  bad += 1
-          if bad:
-              sys.exit(f"{bad} diagnostic(s)")
-          print("every source page lints clean")
-          EOF
+          zensical-carve lint --includes --include-root "$PWD"
 
       # Renders every .crv page with the Carve 0.2 standard extensions that
       # build.sh lists, then builds.
       - run: ./build.sh
       - run: python3 scripts/check-delimited.py
+      - run: python3 scripts/check-site.py
 
       # A build that produces no pages still exits 0, and a missing extension
       # only shows as absent output. Both would deploy a quietly broken site.
       - name: Check the pages rendered, and the extensions ran
         run: |
           set -euo pipefail
-          for page in index blocks/index diagrams/index reference/index; do
+          for page in index blocks/index diagrams/index reference/index integration/index markdown/index; do
             test -f "site/${page}.html" || { echo "missing site/${page}.html"; exit 1; }
           done
           grep -q 'class="mermaid"' site/diagrams/index.html

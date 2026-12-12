@@ -2,7 +2,8 @@
 
 A [Zensical][zensical] documentation site whose pages are written in
 [Carve][carve] instead of Markdown, built by [zensical-carve][plugin] with
-all Carve extensions except `tab-normalize`, which would turn TSV code separators into spaces.
+the standard Carve extensions except tab normalization and the transform that
+turns footnotes into parentheses.
 
 **→ [markup-carve.github.io/zensical-carve-demo](https://markup-carve.github.io/zensical-carve-demo/)**
 
@@ -17,6 +18,7 @@ Zensical is the successor to MkDocs and Material for MkDocs, from the same team.
 | Diagrams | [`docs/diagrams.crv`](docs/diagrams.crv) | Graphviz drawn at build time; Mermaid, Chart.js, Vega-Lite and D2 drawing in the browser; WaveDrom and ABC as source |
 | Markdown, for contrast | [`docs/markdown.md`](docs/markdown.md) | the same constructs in Markdown plus the 22 extensions `zensical new` enables |
 | Reference features | [`docs/reference.crv`](docs/reference.crv) | citations with typed locators, a glossary, an index entry, numbered headings, a captioned figure |
+| Integration and AST | [`docs/integration.crv`](docs/integration.crv) | a real include, the published Python API, AST 3.0 IDs, and highlighted Carve source |
 
 ## Build it yourself
 
@@ -27,11 +29,13 @@ sudo apt-get install graphviz   # `dot` draws one diagram at build time
 zensical serve                  # or preview at localhost:8000
 ```
 
-`requirements.txt` pins the engine, Zensical and the plugin, and the deploy
+`requirements.txt` pins the engine, lexer, Zensical and the plugin, and the deploy
 workflow installs the same file: what you build is what the site was built from.
 
-`build.sh` enables the Carve 0.2 standard extensions listed by the engine,
-apart from the two transforms the demo deliberately leaves out.
+`build.sh` enables the Carve 0.2.1 standard extensions listed by the engine,
+apart from the two transforms the demo deliberately leaves out. It enables
+includes with a containment root at the checkout, so the integration page can
+pull a snippet from outside the site page directory.
 
 Everything that is not the list is configured in `zensical.toml`, in a
 `[tool.zensical-carve]` table Zensical itself ignores:
@@ -83,6 +87,9 @@ each one, and those are gitignored - regenerate rather than edit them.
   under `.md-typeset` and using the theme's own color tokens, so both color
   schemes work. It also hides Carve's heading permalinks, because with every
   extension on both Carve and the theme add one.
+- **The Python tree view uses AST 3.0.** Its explicit heading ID is read from
+  `attrs.id`; generated heading IDs appear as `generatedId`. The integration's
+  TOML and command-line configuration use extension name strings, not an enum.
 
 [carve]: https://markup-carve.github.io/carve/
 [zensical]: https://zensical.org/

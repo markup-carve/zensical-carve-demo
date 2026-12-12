@@ -3,9 +3,9 @@ title: Blocks
 description: Containers, tables, code and lists
 ---
 
-# Blocks
+= Blocks
 
-## Admonitions
+== Admonitions
 
 Seven types are known, and any other word makes a generic container.
 
@@ -26,17 +26,16 @@ Titles are straight-quoted on the fence line.
 The same shape carries every type.
 :::
 
-## Collapsible sections
+== Collapsible sections
 
 ::: details "What the details extension does"
 It renders a real `<details>` and `<summary>`, so the browser does the work and
 it still prints expanded.
 :::
 
-## Tabs
+== Tabs
 
-::: tabs
-
+:::: tabs
 ::: tab "Carve"
 ```
 |= Engine |= Language |
@@ -48,22 +47,21 @@ it still prints expanded.
 Tabs come from the `tabs` extension, which builds them from radio inputs so they
 work with no JavaScript at all.
 :::
+::::
 
-:::
-
-## Tables
+== Tables
 
 A table marks its header cells rather than inferring them from position, aligns
 per column, spans rows and columns, and takes a caption.
 
-|= Engine    |= Language   |={>} Downloads |={~} Status |
-| carve-rs   | Rust        | 69          | stable   |
-| carve-php  | PHP         | 3860        | stable   |
-| carve-js   | TypeScript  | 1683        | reference |
-| carve-rb   | Ruby        | 478         | stable   |
+|= Engine   |= Language  |={>} Downloads |={~} Status |
+| carve-rs  | Rust       | 69            | stable     |
+| carve-php | PHP        | 3860          | stable     |
+| carve-js  | TypeScript | 1683          | reference  |
+| carve-rb  | Ruby       | 478           | stable     |
 ^ Published Carve engines. The third column is right-aligned and the fourth centered.
 
-### CSV and TSV data
+=== CSV and TSV data
 
 A `{table}` flag above a `csv` or `tsv` fence turns its records into a table.
 The first record is the header, and RFC 4180 quoting lets a field hold a comma.
@@ -76,7 +74,7 @@ carve-php,markup-carve/carve-php,Packagist
 "carve-py, the binding",carve-lang,PyPI
 ```
 
-### A list table
+=== A list table
 
 For cells that hold whole blocks rather than a line:
 
@@ -89,7 +87,7 @@ For cells that hold whole blocks rather than a line:
   - A table can say what it is
 :::
 
-## Code
+== Code
 
 These delimited fences are code examples. The separators have their own highlight color.
 
@@ -103,23 +101,26 @@ name	language
 Carve	markup
 ```
 
+The paired examples below are one Carve code group. The bracket labels name
+its tabs.
 
-``` python "render.py" [Python]
+::: code-group
+```python "render.py" [Python]
 def fence(source, language, css_class, options, md, **kwargs):
     """Render a ```carve block."""
     return carve.to_html(source)
 ```
 
-``` javascript [JavaScript]
+```javascript [JavaScript]
 export const fence = (source) => carveToHtml(source)
 ```
+:::
 
-Two blocks sharing a `[label]` become a code group, which the `code-group`
-extension turns into one tabbed widget.
+The `code-group` extension turns the container into one tabbed widget.
 
-### Callouts
+=== Callouts
 
-``` rust
+```rust
 fn main() {                     <1>
     let doc = parse(source);    <2>
     println!("{}", to_html(doc));
@@ -130,7 +131,7 @@ fn main() {                     <1>
 2. The parse is separate from the render, which is what lets one document reach
    HTML, Markdown, plain text and ANSI.
 
-## Lists
+== Lists
 
 - A bullet list
 - with a second item
@@ -144,29 +145,28 @@ fn main() {                     <1>
 
 
 
-- A lone plus attaches the next block to this item
+- A nested block belongs to the item when it is indented to the item's content column.
 
-  > This quote belongs to the item above, with no indentation.
-- and the list stays tight
+  > This quote belongs to the item above because it is indented.
+- The next item resumes the list.
 
 :: A definition list
-:  Explicit markers, so a term is never guessed from indentation.
-
+: Explicit markers, so a term is never guessed from indentation.
 :: A second term
-:  With its own body.
+: With its own body.
 
-## Quotations
+== Quotations
 
 > A quotation carries an attribution line the way a table carries a caption.
 ^ Someone worth quoting
 
-## Math
+== Math
 
 Inline math is $`e^{i\pi} + 1 = 0`, and a display block stands alone:
 
 $$`\sum_{k=1}^{n} k = \frac{n(n+1)}{2}`
 
-## Line-significant text
+== Line-significant text
 
 ::: |
 Roses are red,
