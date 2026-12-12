@@ -32,8 +32,8 @@ print(tree["astVersion"], heading["type"], heading["attrs"]["id"])
 print(carve.to_html(source))
 ```
 
-The first line prints `3.0 heading intro`. The HTML heading carries
-`id="intro"`, and the rest of the tree still has a paragraph child.
+The first line prints `3.0 heading intro`. The HTML enclosing section carries
+`id="intro"` around its heading, and the rest of the tree has a paragraph child.
 
 == Host configuration
 
