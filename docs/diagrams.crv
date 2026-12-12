@@ -3,7 +3,7 @@ title: Diagrams
 description: Eight diagram languages from fenced code blocks
 ---
 
-# Diagrams
+= Diagrams
 
 Carve draws from fenced code blocks. The diagram stays plain text in the source,
 and a client library turns it into vector output. Eight languages ship as
@@ -15,9 +15,9 @@ through the local `dot` binary and puts the SVG in the page, so nothing is
 downloaded for it and nothing shifts when it appears. The rest stay client-side
 on purpose, so the difference is visible on one page - view the source of each.
 
-## Mermaid
+== Mermaid
 
-``` mermaid
+```mermaid
 flowchart LR
   S[".crv source"] --> P["carve-lang"]
   P --> H["HTML + Markdown headings"]
@@ -25,7 +25,7 @@ flowchart LR
   Z --> O["a page"]
 ```
 
-``` mermaid
+```mermaid
 sequenceDiagram
   autonumber
   participant A as Author
@@ -37,9 +37,9 @@ sequenceDiagram
   Z-->>A: a page with a table of contents
 ```
 
-## Chart.js
+== Chart.js
 
-``` chart
+```chart
 {
   "type": "bar",
   "data": {
@@ -50,21 +50,20 @@ sequenceDiagram
       "backgroundColor": ["#2563eb", "#7c3aed", "#0891b2", "#dc2626"]
     }]
   },
-  "options": { "plugins": { "legend": { "display": false } } }
+  "options": { "animation": false, "plugins": { "legend": { "display": false } } }
 }
 ```
 
-The same numbers as the table on the Blocks page, drawn by Chart.js. This block
-carries no caption on purpose: in carve-rs a caption currently disables the
-preset and the diagram falls back to source (markup-carve/carve-rs#1151).
-carve-js and carve-php render it correctly.
+The same numbers as the table on the Blocks page, drawn by Chart.js.
 
-## Vega-Lite
+== Vega-Lite
 
-``` vega-lite
+```vega-lite
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Engine downloads",
+  "width": 500,
+  "height": 260,
   "data": { "values": [
     {"engine": "carve-rs", "downloads": 69},
     {"engine": "carve-php", "downloads": 3860},
@@ -79,11 +78,11 @@ carve-js and carve-php render it correctly.
 }
 ```
 
-## D2
+== D2
 
 The language Zensical tracks as a change request. Carve ships it as a preset.
 
-``` d2
+```d2
 source: .crv file
 engine: carve-lang
 site: Zensical
@@ -92,11 +91,11 @@ source -> engine: prepare
 engine -> site: Markdown + HTML
 ```
 
-## Graphviz
+== Graphviz
 
 Already an SVG when this page reached you.
 
-``` dot
+```dot
 digraph carve {
   rankdir=LR;
   node [shape=box, style=rounded];
@@ -106,17 +105,17 @@ digraph carve {
 }
 ```
 
-## The rest
+== The rest
 
 WaveDrom for digital timing, ABC for musical notation, and PlantUML for the full
 UML set are presets too. Each needs its own client library, so this page shows
 the markup rather than pretending the drawing happened.
 
-``` wavedrom
+```wavedrom
 { "signal": [{ "name": "clk", "wave": "p......" }, { "name": "data", "wave": "x.34.5x" }] }
 ```
 
-``` abc
+```abc
 X:1
 T:A scale
 M:4/4

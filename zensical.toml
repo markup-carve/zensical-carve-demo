@@ -15,6 +15,7 @@ nav = [
   { "Blocks" = "blocks.md" },
   { "Diagrams" = "diagrams.md" },
   { "Reference features" = "reference.md" },
+  { "Integration and AST" = "integration.md" },
   { "Markdown, for contrast" = "markdown.md" },
 ]
 

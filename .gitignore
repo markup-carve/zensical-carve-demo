@@ -10,6 +10,7 @@ venv/
 /docs/blocks.md
 /docs/diagrams.md
 /docs/reference.md
+/docs/integration.md
 
 # Diagrams drawn at build time, cached by source and backend.
 .zensical-carve/

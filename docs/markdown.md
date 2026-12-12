@@ -31,7 +31,7 @@ The other seam the plugin offers is a custom fence, so a Markdown page can hold
 Carve where it helps:
 
 ```carve
-Here */bold italic/* and _underline_ and =highlight= all work, and none of them
+Here */bold italic/* and {_underline_} and {=highlighted=} all work, and none of them
 mean this in the Markdown around it.
 
 :: A definition list
@@ -57,7 +57,7 @@ the Carve block above, `**` would have rendered as literal asterisks.
 
 ## What this page cannot do
 
-- a table cannot mark a header cell, span a row, or carry a caption
+- a table cannot mark an individual header cell, span a row, or carry a caption
 - there is no comment syntax; the convention is an HTML comment
 - heading attributes go at the end of the heading line, where they are ambiguous
   with a heading that genuinely ends in braces

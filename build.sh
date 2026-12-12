@@ -26,5 +26,5 @@ EXTENSIONS=()
 for name in "${NAMES[@]}"; do EXTENSIONS+=(--extension "$name"); done
 echo "Enabling ${#NAMES[@]} Carve extensions"
 
-zensical-carve prepare --force "${EXTENSIONS[@]}"
+zensical-carve prepare --force --includes --include-root "$PWD" "${EXTENSIONS[@]}"
 zensical build
