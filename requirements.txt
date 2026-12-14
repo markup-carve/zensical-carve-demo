@@ -3,5 +3,5 @@
 # lands.
 carve-lang==0.2.1
 zensical==0.1.6
-zensical-carve==0.2.1
+zensical-carve==0.2.2
 pygments-carve==0.2.1
