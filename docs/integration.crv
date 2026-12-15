@@ -5,8 +5,10 @@ description: Includes, published Python API and AST 3.0 node IDs
 
 = Integration and AST
 
-This site builds with zensical-carve 0.2.1, carve-lang 0.3.0 and
-pygments-carve 0.2.1. The Python binding uses the Carve 0.2.1 engine.
+The `zensical-carve` plugin renders pages through the `carve-lang` Python
+binding. Zensical uses `pygments-carve` to highlight Carve source in code
+blocks. The demo's [requirements file](https://github.com/markup-carve/zensical-carve-demo/blob/main/requirements.txt)
+lists the exact versions used for the build.
 
 == Includes
 
@@ -47,7 +49,7 @@ form. The build omits `carve.tabNormalize` so TSV separators survive, and
 == Highlighted source
 
 These independent fences go through Zensical's Pygments highlighter. The Carve
-sample includes a 0.2.1 long arrow and the literal comparison spelling.
+sample includes a long arrow and the literal comparison spelling.
 
 ```crv
 = Route
@@ -59,9 +61,9 @@ Rendered outside the fence: A --> B and A <=> B.
 
 ```php
 <?php
-echo "Carve 0.2.1";
+echo "Carve 0.2";
 ```
 
 ```javascript
-console.log("Carve 0.2.1");
+console.log("Carve 0.2");
 ```
