@@ -29,10 +29,11 @@ sudo apt-get install graphviz   # `dot` draws one diagram at build time
 zensical serve                  # or preview at localhost:8000
 ```
 
-`requirements.txt` pins the engine, lexer, Zensical and the plugin, and the deploy
-workflow installs the same file: what you build is what the site was built from.
+The local build and the deploy workflow both install [`requirements.txt`](requirements.txt).
+It pins Zensical, the `zensical-carve` plugin, the `carve-lang` Python binding
+and the `pygments-carve` lexer. These packages have independent release cycles.
 
-`build.sh` enables the Carve 0.2.1 standard extensions listed by the engine,
+`build.sh` enables the Carve 0.2 standard extensions listed by the engine,
 apart from the two transforms the demo deliberately leaves out. It enables
 includes with a containment root at the checkout, so the integration page can
 pull a snippet from outside the site page directory.
