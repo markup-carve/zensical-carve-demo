@@ -17,6 +17,7 @@
 
 (function () {
   const done = new WeakSet()
+  let charts = []
 
   // NO mermaid handler on purpose. Zensical's own bundle already renders
   // `<pre class="mermaid">`, which is the same hook Carve's fenced-render preset
@@ -37,6 +38,15 @@
     }
   }
 
+  // Chart.js keeps every chart in its own registry until it is destroyed.
+  function releaseCharts() {
+    charts = charts.filter((chart) => {
+      if (chart.canvas.isConnected) return true
+      chart.destroy()
+      return false
+    })
+  }
+
   function hydrateChart() {
     if (typeof Chart === "undefined") return
     document.querySelectorAll("div.chart").forEach((el) => {
@@ -46,7 +56,7 @@
       done.add(el)
       const canvas = document.createElement("canvas")
       el.appendChild(canvas)
-      new Chart(canvas, spec)
+      charts.push(new Chart(canvas, spec))
     })
   }
 
@@ -64,6 +74,7 @@
   }
 
   function hydrate() {
+    releaseCharts()
     hydrateChart()
     hydrateVega()
   }
