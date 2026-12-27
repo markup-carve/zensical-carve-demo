@@ -50,6 +50,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
+      - run: node scripts/check-hydrate.mjs
+
       # `dot` draws the Graphviz diagram during the build - see
       # prerender-command in zensical.toml. A local binary rather than a Kroki
       # service, so the deploy needs no network for it and the bytes are the
