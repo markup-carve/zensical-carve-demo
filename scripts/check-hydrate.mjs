@@ -5,8 +5,13 @@ import { readFileSync } from "node:fs"
 import vm from "node:vm"
 
 const live = new Set()
+let context = true
 class Chart {
   constructor(canvas) {
+    if (!context) {
+      this.canvas = null
+      return
+    }
     this.canvas = canvas
     live.add(this)
   }
@@ -60,4 +65,9 @@ for (let visit = 1; visit <= 3; visit++) {
   show([])
   assert.equal(live.size, 0, `visit ${visit}: leaving the page releases its charts`)
 }
+context = false
+show([chartElement()])
+context = true
+show([chartElement()])
+assert.equal(live.size, 1, "a chart without a 2D context does not stop the next page")
 console.log("charts drawn once per visit and released on leaving")

@@ -56,7 +56,9 @@
       done.add(el)
       const canvas = document.createElement("canvas")
       el.appendChild(canvas)
-      charts.push(new Chart(canvas, spec))
+      const chart = new Chart(canvas, spec)
+      // Without a 2D context Chart.js returns an instance that has no canvas.
+      if (chart.canvas) charts.push(chart)
     })
   }
 
