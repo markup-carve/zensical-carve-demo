@@ -26,6 +26,10 @@ assert html["inline"].count('class="twemoji"') >= 3
 assert 'class="spoiler"' in html["inline"]
 assert 'class="swatch"' in html["inline"]
 assert '<a href="https://zensical.org"' in html["inline"]
+assert '<a href="blocks/" class="wikilink"' in html["inline"]
+assert '<q>so it goes</q>' in html["inline"]
+for name in ("inline", "reference"):
+    assert 'class="spoiler" tabindex="0"' in html[name], name
 for arrow in ("→", "←", "↔", "⇒", "⇐", "⇔"):
     assert arrow in html["inline"], arrow
 assert '&lt;=&gt;' in html["inline"]
@@ -35,7 +39,7 @@ for name in ("inline", "reference"):
 
 blocks = html["blocks"]
 for marker in ('<details>', 'class="tabs"', 'class="code-group"', '<caption>', '<table>',
-               'class="task-list"', 'language-python highlight',
+               'class="task-list"', '<ol class="callouts">', 'language-python highlight',
                'language-javascript highlight', 'language-csv highlight',
                'language-tsv highlight', 'class="line-block"'):
     assert marker in blocks, marker
@@ -47,6 +51,7 @@ for marker in ('class="mermaid"', 'class="chart"', 'class="vega-lite"',
     assert marker in html["diagrams"], marker
 assert '<pre class="graphviz"' not in html["diagrams"]
 for marker in ('data-cite-key', 'class="glossary"', '<div class="index">',
+               '<figure id="wide">', '<a href="#wide">Figure 1</a>',
                '<figcaption'):
     assert marker in html["reference"], marker
 for marker in ('id="included-example"', 'language-python highlight',

@@ -191,7 +191,7 @@
 }
 
 /* --- Semantic spans -------------------------------------------------------
- * <kbd> gets theme styling already; the other six do not all read as distinct. */
+ * <kbd> gets theme styling already; the others do not all read as distinct. */
 .md-typeset var,
 .md-typeset samp {
   font-family: var(--md-code-font-family);

@@ -44,7 +44,8 @@ The first line prints `3.0 heading intro`. The HTML enclosing section carries
 repeatable `--extension` flags. The integration's TOML and command-line API
 accepts extension names as strings; it does not expose an enum configuration
 form. The build omits `carve.tabNormalize` so TSV separators survive, and
-`carve.inlineFootnotesToParentheses` so footnotes stay links.
+`carve.inlineFootnotesToParentheses` so inline footnotes, written
+`^[...]`, stay links.
 
 == Highlighted source
 

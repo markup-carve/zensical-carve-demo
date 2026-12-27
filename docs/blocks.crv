@@ -7,7 +7,8 @@ description: Containers, tables, code and lists
 
 == Admonitions
 
-Seven types are known, and any other word makes a generic container.
+Eight types are known: `note`, `tip`, `warning`, `danger`, `info`, `success`,
+`example` and `quote`. Any other word makes a generic container.
 
 ::: note "A note"
 The type word is part of the fence line, not a plugin's convention.
@@ -127,9 +128,8 @@ fn main() {                     <1>
 }
 ```
 
-1. Every Rust program starts here.
-2. The parse is separate from the render, which is what lets one document reach
-   HTML, Markdown, plain text and ANSI.
+<1> Every Rust program starts here.
+<2> The parse is separate from the render, which is what lets one document reach HTML, Markdown, plain text and ANSI.
 
 == Lists
 

@@ -15,7 +15,7 @@ Zensical is the successor to MkDocs and Material for MkDocs, from the same team.
 | --- | --- | --- |
 | The inline set | [`docs/index.crv`](docs/index.crv) | the inline marks against their Markdown spellings, symbols as twemoji, automatic typography, semantic spans, a spoiler, a color swatch |
 | Blocks | [`docs/blocks.crv`](docs/blocks.crv) | admonitions, a collapsible section, tabs, a table with header cells and a caption, a CSV table, a list table, a code group, code callouts, math, a line block |
-| Diagrams | [`docs/diagrams.crv`](docs/diagrams.crv) | Graphviz drawn at build time; Mermaid, Chart.js, Vega-Lite and D2 drawing in the browser; WaveDrom and ABC as source |
+| Diagrams | [`docs/diagrams.crv`](docs/diagrams.crv) | Graphviz drawn at build time; Mermaid, Chart.js and Vega-Lite drawing in the browser; D2, WaveDrom and ABC as source |
 | Markdown, for contrast | [`docs/markdown.md`](docs/markdown.md) | the same constructs in Markdown plus the 22 extensions `zensical new` enables |
 | Reference features | [`docs/reference.crv`](docs/reference.crv) | citations with typed locators, a glossary, an index entry, numbered headings, a captioned figure |
 | Integration and AST | [`docs/integration.crv`](docs/integration.crv) | a real include, the published Python API, AST 3.0 IDs, and highlighted Carve source |
@@ -81,11 +81,13 @@ with a warning.
   emits, so a site that already draws mermaid picks these up unchanged. The
   demo's own hydration script deliberately does *not* handle mermaid - running it
   twice makes the theme throw `UnknownDiagramError`.
-- **D2 draws here.** Zensical tracks D2 support as an open change request
-  ([zensical/backlog#29][d2]); Carve ships it as one of eight diagram presets.
-- **`[[Wikilinks]]` stay literal.** The extension is enabled, but a page name
-  only becomes a URL through a generator the host supplies, and this demo
-  supplies none.
+- **D2 stays source here.** Carve ships it as one of eight diagram presets, but a
+  preset only marks the block for a client library, and this site loads none for
+  D2. Zensical tracks D2 support as an open change request
+  ([zensical/backlog#29][d2]).
+- **A wiki link is written `:wiki[page]`.** `[[page]]` is not Carve 0.2 syntax and
+  stays literal. The page name becomes a relative URL, and `:wiki[page|text]`
+  gives the link its own text.
 - **`docs/stylesheets/carve.css`** styles the constructs Material does not know
   about - tabs, spoilers, swatches, callouts, captions, line blocks - scoped
   under `.md-typeset` and using the theme's own color tokens, so both color
