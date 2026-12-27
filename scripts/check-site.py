@@ -30,6 +30,9 @@ for arrow in ("→", "←", "↔", "⇒", "⇐", "⇔"):
     assert arrow in html["inline"], arrow
 assert '&lt;=&gt;' in html["inline"]
 
+for name in ("inline", "reference"):
+    assert not re.search(r"&lt;/#[A-Za-z]", html[name]), f"unresolved cross-reference: {name}"
+
 blocks = html["blocks"]
 for marker in ('<details>', 'class="tabs"', 'class="code-group"', '<caption>', '<table>',
                'class="task-list"', 'language-python highlight',
@@ -42,6 +45,7 @@ assert '<p>+</p>' not in blocks
 for marker in ('class="mermaid"', 'class="chart"', 'class="vega-lite"',
                'carve-diagram carve-diagram-graphviz', '<svg'):
     assert marker in html["diagrams"], marker
+assert '<pre class="graphviz"' not in html["diagrams"]
 for marker in ('data-cite-key', 'class="glossary"', '<div class="index">',
                '<figcaption'):
     assert marker in html["reference"], marker
