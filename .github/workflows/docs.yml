@@ -68,6 +68,7 @@ jobs:
       # Renders every .crv page with the Carve 0.2 standard extensions that
       # build.sh lists, then builds.
       - run: ./build.sh
+      - run: python3 scripts/check-build.py
       - run: python3 scripts/check-delimited.py
       - run: python3 scripts/check-site.py
 
