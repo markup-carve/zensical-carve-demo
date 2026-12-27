@@ -3,7 +3,7 @@
 A [Zensical][zensical] documentation site whose pages are written in
 [Carve][carve] instead of Markdown, built by [zensical-carve][plugin] with
 the standard Carve extensions except tab normalization and the transform that
-turns footnotes into parentheses.
+turns inline footnotes into parentheses.
 
 **→ [markup-carve.github.io/zensical-carve-demo](https://markup-carve.github.io/zensical-carve-demo/)**
 
@@ -36,7 +36,8 @@ and the `pygments-carve` lexer. These packages have independent release cycles.
 `build.sh` enables the Carve 0.2 standard extensions listed by the engine,
 apart from the two transforms the demo deliberately leaves out. It enables
 includes with a containment root at the checkout, so the integration page can
-pull a snippet from outside the site page directory.
+pull a snippet from outside the site page directory. The Carve fences on the
+Markdown page render with the same extensions as the `.crv` pages.
 
 Everything that is not the list is configured in `zensical.toml`, in a
 `[tool.zensical-carve]` table Zensical itself ignores:
@@ -53,8 +54,10 @@ graphviz = "dot -Tsvg {input}"
 A flag beats the table, which is what lets the extension list stay dynamic in
 `build.sh` while these settings stay written down.
 
-The `.crv` files are the sources. `zensical-carve prepare` writes a `.md` beside
-each one, and those are gitignored - regenerate rather than edit them.
+The `.crv` files are the sources. `zensical-carve build` writes a `.md` beside
+each one, and those are gitignored - regenerate rather than edit them. A
+handwritten `.md` is never overwritten: a `.crv` with the same name is skipped
+with a warning.
 
 ## Things worth knowing, all measured
 
