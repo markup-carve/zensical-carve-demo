@@ -55,9 +55,13 @@ carries the number: </#reference-features> above, and </#Citations>.
 
 == Spoilers
 
-Some documents want an answer hidden until asked for: :spoiler[the parser runs first].
+Some documents want an answer hidden until asked for:
+:spoiler[the parser runs first]{tabindex=0}.
 
 == Images with captions
 
+</#wide> takes its number and its link from the id above the image.
+
+{#wide}
 ![A wide diagram placeholder](https://placehold.co/600x200/2563eb/ffffff?text=Carve)
 ^ Figure #: an image with a numbered caption, referenced by its own id.

@@ -80,7 +80,8 @@ The same numbers as the table on the Blocks page, drawn by Chart.js.
 
 == D2
 
-The language Zensical tracks as a change request. Carve ships it as a preset.
+The language Zensical tracks as a change request. Carve ships it as a preset, but
+this page loads no D2 renderer, so the block below stays source.
 
 ```d2
 source: .crv file

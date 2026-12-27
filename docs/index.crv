@@ -52,32 +52,33 @@ Long arrows render in six directions: `-->` becomes -->, `<--` becomes <--,
 `<-->` becomes <-->, `==>` becomes ==>, `<==` becomes <==, and `<==>` becomes <==>.
 The comparison spelling `<=>` stays literal: <=>.
 
-Comparisons too: `!=` is !=, `<=` is <=, `>=` is >=. Then `(c)`, `(r)`, `(tm)`
-and `+-` are (c), (r), (tm) and +-, an ellipsis is ..., and dashes widen -- like
-this -- or --- like this.
+Comparisons too: `!=` is !=, `<=` is <=, `>=` is >=. Then `(tm)` and
+`+-` are (tm) and +-, an ellipsis is ..., and dashes widen -- like this -- or ---
+like this. `(c)` and `(r)` stay literal.
 
 == Semantic spans
 
-Three names are core and four more arrive with the `semantic-span` extension:
+`kbd`, `abbr` and `time` are core. `var`, `samp`, `dfn`, `cite` and `q` arrive with
+the `semantic-span` extension:
 
 Press [Ctrl]{kbd}+[C]{kbd} to copy. The [HTML]{abbr="HyperText Markup Language"}
 specification defines [x]{var}, and a program prints [done]{samp}.
 A [dfn]{dfn="a term being defined"} carries its own definition,
-and [Dune]{cite} is a title.
+[Dune]{cite} is a title, and [so it goes]{q} is a short quotation.
 
 == Links that write themselves
 
 A cross-reference fills in its own text: </#The-inline-set>. An external link is
-<https://zensical.org> and gets its own class from the `external-links`
-extension. A footnote reads like a link.[^why]
+<https://zensical.org> and gets its `rel` and `target` attributes from the
+`external-links` extension. A footnote reads like a link.[^why]
 
-`[[Wikilinks]]` stay literal here on purpose. The extension is enabled, but a
-page name only becomes a URL through a generator the host supplies, and this
-demo supplies none - which is the taxonomy rule working, not a defect.
+A wiki link names a page and turns the name into a relative URL:
+`:wiki[blocks/|the Blocks page]` renders :wiki[blocks/|the Blocks page]. The
+`[[page]]` spelling is not Carve 0.2 syntax and stays literal.
 
 [^why]: And resolves here, with a link back up. Footnotes are core in Carve, not an extension.
 
 == Spoilers and swatches
 
-Two small Tier-3 extensions. A spoiler hides :spoiler[the answer] until you
-hover it, and a color swatch turns a value into a chip: :color[#2563eb].
+Two small Tier-3 extensions. A spoiler hides :spoiler[the answer]{tabindex=0}
+until you hover or focus it, and a color swatch turns a value into a chip: :color[#2563eb].
