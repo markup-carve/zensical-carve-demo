@@ -5,7 +5,7 @@ description: Carve 0.2, rendered by zensical-carve with the standard extensions
 
 = Carve in Zensical
 
-The Carve pages here are `.crv` files. `zensical-carve build` rendered them, and
+The Carve pages here are `.crv` files. `./build.sh` rendered them, and
 nearly every standard extension the engine lists is enabled. Two transforms are
 omitted: one would alter the TSV example, and the other turns inline footnotes,
 written `^[...]`, into parentheses.
